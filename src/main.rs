@@ -26,7 +26,7 @@ fn main() -> Result<(), io::Error> {
 
     let mut input: Box<dyn io::Read> = match filename {
         Some(filename) => Box::new(io::BufReader::new(fs::File::open(filename)?)),
-        None => Box::new(io::stdin()),
+        None => Box::new(io::BufReader::new(io::stdin())),
     };
 
     let mut buf = encoder::Buffer::new(width, is_url);
