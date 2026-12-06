@@ -25,7 +25,7 @@ fn main() -> Result<(), io::Error> {
     };
 
     let mut input: Box<dyn io::Read> = match filename {
-        Some(filename) => Box::new(fs::File::open(filename)?),
+        Some(filename) => Box::new(io::BufReader::new(fs::File::open(filename)?)),
         None => Box::new(io::stdin()),
     };
 
